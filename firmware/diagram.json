@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Kathrin Belorus",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0.83, "left": -0.98, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": -69.4,
+      "left": 57.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 267.5, "left": -125, "attrs": {} }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "btn1:2.l", "nucleo:A0", "green", [ "h-115.2", "v250" ] ],
+    [ "btn1:1.l", "nucleo:GND.5", "green", [ "h0" ] ],
+    [ "pot1:GND", "nucleo:GND.6", "black", [ "v0" ] ],
+    [ "pot1:SIG", "nucleo:A1", "green", [ "v0" ] ],
+    [ "pot1:VCC", "nucleo:3V3.2", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
